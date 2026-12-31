@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html data-vx="68f3abb3b7d7c5edab5b9920" lang="en" class="locked"><head><meta charset="utf-8"><title>Vulture</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://www.deribit.com https://api.worldbank.org https://api.frankfurter.dev https://data.alpaca.markets wss://stream.data.alpaca.markets https://paper-api.alpaca.markets https://api.alpaca.markets https://api.twelvedata.com https://raw.githubusercontent.com https://api.anthropic.com https://generativelanguage.googleapis.com https://damp-violet-f105.vulturetradre.workers.dev https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com https://data-api.binance.vision wss://data-stream.binance.vision https://api.exchange.coinbase.com wss://ws-feed.exchange.coinbase.com https://api.hyperliquid.xyz wss://api.hyperliquid.xyz">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><meta name="theme-color" content="#141414"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Vulture"><link rel="apple-touch-icon" href="phone/icon-180.png"><link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="phone/phone.css"><link rel="stylesheet" href="account.css"><link rel="stylesheet" href="desk.css"><script type="module" src="js/gate-fx.js"></script><meta name="vx" content="vx1:eyJwcm9kdWN0IjoiVnVsdHVyZSIsIm93bmVyIjoiVnVsdHVyZSAtIHZ1bHR1cmV0cmFkcmVAZ21haWwuY29tIiwiYnVpbGQiOjY0LCJtYWRlIjoiMjAyNi0xMi0zMSJ9.TGo9czSEkQlGlfkGrVJME2MRAU+BRFaFnJ6yYYvqedBL5r+Uu0LT6HouAtsUvwx6iiYCSVkbU116YnnymTPKAw=="></head>
+<body>
+<header id="top">
+  <div class="brand"><img src="mark.svg" alt="" width="18" height="18"><span>Vulture</span></div>
+  <div class="seg" id="views" role="group" aria-label="View"><button data-v="home">Dashboard</button><button data-v="charts">Charts</button><button data-v="gamma">Gamma</button></div>
+  <div id="bar">
+  <button id="market" class="market" aria-haspopup="dialog"></button>
+  <div class="seg" id="types" role="group" aria-label="Bar type"></div>
+  <select id="size" aria-label="Bar size"></select>
+  <select id="style" aria-label="Chart style"></select>
+  <button id="indBtn">Indicators</button>
+  <button id="lookBtn">Settings</button>
+  <span class="grow"></span>
+  <div class="seg" id="layouts" role="group" aria-label="Number of charts"><button data-n="1">1 chart</button><button data-n="2">2</button><button data-n="4">4</button></div>
+  <button id="openFile">Replay file</button><input id="file" type="file" accept=".csv,.txt" hidden></div>
+</header>
+<div id="home"></div>
+<div id="gamma" hidden></div>
+<main id="desk" hidden>
+  <nav id="tools" aria-label="Drawing tools"></nav>
+  <section id="charts"></section>
+  <aside id="side">
+    <div class="sidehead"><h2>Order book</h2><select id="rows" aria-label="Rows grouped per price"></select></div>
+    <div id="ladder"></div>
+    <section class="ticket" aria-label="Trade">
+      <div class="thead"><h2>Trade</h2><span class="tag" title="Uses the practice account. Nothing reaches a broker.">Practice</span></div>
+      <div id="pos" hidden><div><b id="pside"></b><small id="pavg"></small></div><b id="ppl"></b><button id="flat">Close</button></div>
+      <div class="seg wide" id="otype" role="group" aria-label="Order type"><button data-t="market" class="on">Market</button><button data-t="limit">Limit</button><button data-t="stop">Stop</button></div>
+      <div class="fld"><label for="qty">Size</label><span class="step"><button data-step="qty" data-d="-1" aria-label="Smaller size">&minus;</button><input id="qty" type="number" min="0" step="any" value="1"><button data-step="qty" data-d="1" aria-label="Larger size">+</button></span></div>
+      <div class="fld" id="pxrow" hidden><label for="opx">Price</label><span class="step"><button data-step="opx" data-d="-1" aria-label="Lower price">&minus;</button><input id="opx" type="number" min="0" step="any"><button data-step="opx" data-d="1" aria-label="Higher price">+</button></span></div>
+      <div class="fld"><label class="sw"><input type="checkbox" role="switch" id="tpon"><i></i>Take profit</label><span class="amt" hidden><input id="tpv" type="number" min="0" step="any" aria-label="Take profit value"><button class="unit" title="Switch between percent and price"></button></span></div>
+      <div class="fld"><label class="sw"><input type="checkbox" role="switch" id="slon"><i></i>Stop loss</label><span class="amt" hidden><input id="slv" type="number" min="0" step="any" aria-label="Stop loss value"><button class="unit" title="Switch between percent and price"></button></span></div>
+      <div class="note" id="exnote"></div><button id="exset" hidden>Apply to open position</button>
+      <div class="go"><button class="buy" id="buy"><b>Long</b><small></small></button><button class="sell" id="sell"><b>Short</b><small></small></button></div>
+      <button id="cancel" hidden></button>
+    </section>
+    <div class="sidehead"><h2>Tape</h2><label class="min">Min size <input id="tmin" type="number" min="0" step="any" value="0"></label></div>
+    <div id="tape" role="log" aria-live="off"></div>
+  </aside>
+</main>
+<footer id="replay" hidden><button id="rplay">Play</button><input id="rpos" type="range" min="0" max="1000" value="300" aria-label="Replay position"><select id="rspeed" aria-label="Replay speed"><option value="1">1x</option><option value="5">5x</option><option value="10" selected>10x</option><option value="50">50x</option><option value="200">200x</option></select><span id="rtime"></span></footer>
+<div id="menu" role="menu" hidden></div>
+<dialog id="mdlg"><div class="ihead"><h2>Markets</h2><input id="msearch" type="search" placeholder="Search by symbol or name" aria-label="Search markets"><button id="mclose">Close</button></div><div class="mcols"><nav id="mtabs" aria-label="Asset classes"></nav><div id="mbody"></div></div></dialog>
+<dialog id="jdlg" aria-label="Trade"></dialog>
+<dialog id="sdlg" aria-label="Chart settings"></dialog>
+<dialog id="idlg"><div class="ihead"><h2>Indicators</h2><input id="isearch" type="search" placeholder="Search" aria-label="Search indicators"><button id="iclose">Close</button></div><div class="icols"><div id="ilist"></div><div id="iedit"></div></div></dialog>
+<div id="toast" role="status"></div>
+<script type="module" src="phone/boot.js"></script><script type="module" src="js/start.js"></script>
+</body></html>
+
+<!--vx1:68f3abb3b7d7c5edab5b9920 vx1:eyJwcm9kdWN0IjoiVnVsdHVyZSIsIm93bmVyIjoiVnVsdHVyZSAtIHZ1bHR1cmV0cmFkcmVAZ21haWwuY29tIiwiYnVpbGQiOjY0LCJtYWRlIjoiMjAyNi0xMi0zMSJ9.TGo9czSEkQlGlfkGrVJME2MRAU+BRFaFnJ6yYYvqedBL5r+Uu0LT6HouAtsUvwx6iiYCSVkbU116YnnymTPKAw==-->
